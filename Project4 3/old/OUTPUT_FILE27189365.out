@@ -1,0 +1,91 @@
+The code will run on GPU.
+NVIDIA A100 80GB PCIe MIG 1g.10gb
+Number of loaded proposals: 1043496, Number of loaded indices: 1043496, Number of loaded labels: 1043496
+First proposal boxes: torch.Size([1043496, 4]), First image_ids: torch.Size([1043496]), First labels: torch.Size([1043496])
+Number of loaded images: 665, Number of loaded labels: 665
+Class distribution: Counter({0: 1031040, 1: 14196})
+Starting to filter out:
+Balanced dataset: 42588 samples (14196 positives, 28392 negatives)
+torch.Size([16, 3, 224, 224]) torch.Size([16]) torch.int64 tensor([0, 0, 0, 1, 1, 1, 1, 0, 0, 1])
+Training will be carried out on: cuda:0
+Loss train: 0.386	 test: 0.333	 Accuracy train: 82.8%	 test: 86.2%	 Epoch: 0/20
+Loss train: 0.339	 test: 0.293	 Accuracy train: 85.4%	 test: 88.2%	 Epoch: 1/20
+Loss train: 0.324	 test: 0.308	 Accuracy train: 86.3%	 test: 88.2%	 Epoch: 2/20
+Loss train: 0.321	 test: 0.270	 Accuracy train: 86.3%	 test: 89.1%	 Epoch: 3/20
+Loss train: 0.312	 test: 0.282	 Accuracy train: 86.7%	 test: 88.8%	 Epoch: 4/20
+Loss train: 0.305	 test: 0.288	 Accuracy train: 87.1%	 test: 88.8%	 Epoch: 5/20
+Loss train: 0.299	 test: 0.265	 Accuracy train: 87.4%	 test: 89.2%	 Epoch: 6/20
+Loss train: 0.288	 test: 0.268	 Accuracy train: 88.1%	 test: 89.3%	 Epoch: 7/20
+Loss train: 0.288	 test: 0.291	 Accuracy train: 88.2%	 test: 89.9%	 Epoch: 8/20
+Loss train: 0.283	 test: 0.246	 Accuracy train: 88.5%	 test: 90.1%	 Epoch: 9/20
+Loss train: 0.282	 test: 0.253	 Accuracy train: 88.3%	 test: 89.5%	 Epoch: 10/20
+Loss train: 0.283	 test: 0.242	 Accuracy train: 88.3%	 test: 90.3%	 Epoch: 11/20
+Loss train: 0.279	 test: 0.254	 Accuracy train: 88.5%	 test: 89.8%	 Epoch: 12/20
+Loss train: 0.275	 test: 0.240	 Accuracy train: 88.9%	 test: 90.7%	 Epoch: 13/20
+Loss train: 0.275	 test: 0.241	 Accuracy train: 88.6%	 test: 91.1%	 Epoch: 14/20
+Loss train: 0.273	 test: 0.232	 Accuracy train: 88.7%	 test: 90.9%	 Epoch: 15/20
+Loss train: 0.272	 test: 0.231	 Accuracy train: 88.7%	 test: 90.8%	 Epoch: 16/20
+Loss train: 0.267	 test: 0.229	 Accuracy train: 89.0%	 test: 90.8%	 Epoch: 17/20
+Loss train: 0.264	 test: 0.236	 Accuracy train: 89.1%	 test: 91.3%	 Epoch: 18/20
+Loss train: 0.267	 test: 0.238	 Accuracy train: 89.1%	 test: 90.6%	 Epoch: 19/20
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 27189365: <PotEffi> in cluster <dcc> Done
+
+Job <PotEffi> was submitted from host <n-62-11-12> by user <s253818> in cluster <dcc> at Thu Nov 27 01:15:10 2025
+Job was executed on host(s) <4*n-62-18-13>, in queue <c02516>, as user <s253818> in cluster <dcc> at Thu Nov 27 01:15:12 2025
+</zhome/f2/a/224066> was used as the home directory.
+</zhome/f2/a/224066/Project4> was used as the working directory.
+Started at Thu Nov 27 01:15:12 2025
+Terminated at Thu Nov 27 03:29:47 2025
+Results reported at Thu Nov 27 03:29:47 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/sh
+### ------------- specify queue name ----------------
+#BSUB -q c02516
+### ------------- specify gpu request----------------
+#BSUB -gpu "num=1:mode=exclusive_process"
+### ------------- specify job name ----------------
+#BSUB -J PotEffi
+### ------------- specify number of cores ----------------
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+### ------------- specify CPU memory requirements ----------------
+#BSUB -R "rusage[mem=20GB]"
+### ------------- specify wall-clock time (max allowed is 12:00)---------------- 
+#BSUB -W 05:00
+#BSUB -o OUTPUT_FILE%J.out
+#BSUB -e OUTPUT_FILE%J.err
+source /zhome/f2/a/224066/IDLCV/bin/activate
+python /zhome/f2/a/224066/Project4/PotHolEffiNetb0.py
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   7951.35 sec.
+    Max Memory :                                 1209 MB
+    Average Memory :                             1157.98 MB
+    Total Requested Memory :                     81920.00 MB
+    Delta Memory :                               80711.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                9
+    Run time :                                   8080 sec.
+    Turnaround time :                            8077 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <OUTPUT_FILE27189365.err> for stderr output of this job.
+
